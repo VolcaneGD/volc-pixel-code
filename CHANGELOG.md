@@ -1,8 +1,11 @@
 # 変更履歴
 
+## 0.1.2
+
+- GitHub、PyPI、公式ページの識別子を volc-pixel-code で統一。
+
 ## 0.1.1
 
-- 正式名称を VOLC Pixel Code（VPC）に統一。配布名とコマンドは従来どおりです。
 - Studioとタブの炎をVPCで描画。編集できる原画を `examples/flame.pasc` に同梱しました。
 
 ## 0.1.0

@@ -66,11 +66,11 @@ def inspect_licenses(wheels):
 
 def verify(wheel):
     version = wheel.name.split("-")[1]
-    info = f"volc_pixel_art-{version}.dist-info/"
+    info = f"volc_pixel_code-{version}.dist-info/"
     with ZipFile(wheel) as package:
         metadata = BytesParser().parsebytes(package.read(info + "METADATA"))
         if (
-            metadata["Name"] != "volc-pixel-art"
+            metadata["Name"] != "volc-pixel-code"
             or metadata["Version"] != version
             or metadata["License-Expression"] != "Apache-2.0"
             or package.read(info + "licenses/LICENSE") != (ROOT / "LICENSE").read_bytes()
@@ -109,7 +109,7 @@ def verify(wheel):
 
 
 def build(wheels, dist=ROOT / "dist"):
-    (wheel,) = wheels.glob("volc_pixel_art-*.whl")
+    (wheel,) = wheels.glob("volc_pixel_code-*.whl")
     version = verify(wheel)
     payload = wheel.read_bytes()
     assets = {name: (ROOT / name).read_bytes() for name in ASSETS}
@@ -120,7 +120,7 @@ def build(wheels, dist=ROOT / "dist"):
         "files": {name: sha256(data).hexdigest() for name, data in assets.items()},
     }
     dist.mkdir(exist_ok=True)
-    target = dist / f"volc-pixel-art-{version}-skill-examples.zip"
+    target = dist / f"volc-pixel-code-{version}-skill-examples.zip"
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as bundle:
         for name, data in assets.items():
             bundle.writestr(name, data)
@@ -161,6 +161,6 @@ if __name__ == "__main__":
         print(json.dumps(inspect_licenses(options.wheels), indent=2))
     else:
         target = build(options.wheels)
-        (wheel,) = options.wheels.glob("volc_pixel_art-*.whl")
+        (wheel,) = options.wheels.glob("volc_pixel_code-*.whl")
         verify_bundle(target, target.parent / wheel.name)
         print(target.name, wheel.name, sha256(wheel.read_bytes()).hexdigest())

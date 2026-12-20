@@ -36,7 +36,7 @@ class ReleaseTests(unittest.TestCase):
         verify = patch("tools.build_release.verify", return_value="1.0")
         verify.start()
         self.addCleanup(verify.stop)
-        self.wheel = root / "volc_pixel_art-1.0-py3-none-any.whl"
+        self.wheel = root / "volc_pixel_code-1.0-py3-none-any.whl"
         self.wheel.write_bytes(b"original")
         self.bundle = build(root, root / "dist")
 

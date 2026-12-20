@@ -23,7 +23,7 @@ sys.addaudithook(guard)
 
 
 def check(wheels: Path, examples: Path):
-    (wheel,) = wheels.glob("volc_pixel_art-*.whl")
+    (wheel,) = wheels.glob("volc_pixel_code-*.whl")
     with tempfile.TemporaryDirectory(prefix="vpc offline ") as folder:
         work = Path(folder)
         keys = (

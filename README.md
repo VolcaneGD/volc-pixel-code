@@ -3,18 +3,18 @@
 コードでピクセルパーフェクトなピクセルアートを描くツールです。Studioの炎も、[16×16の原画](examples/flame.pasc) に色と画素の配置を記述して描きました。
 
 ```powershell
-python -m pip install volc-pixel-art==0.1.1
+python -m pip install volc-pixel-code==0.1.2
 vpc studio examples/flame.pasc
 vpc render examples/flame.pasc -o flame.png
 ```
 
-配布名は `volc-pixel-art` です。作例はリポジトリまたは下記のZIPに含まれます。
+配布名は `volc-pixel-code` です。作例はリポジトリまたは下記のZIPに含まれます。
 
 PASCで保存したピクセルアートを、Pythonの `vpc` コマンドで検証・編集・描画します。開発版はWindows 11 x64、Python 3.11以上を対象とします。
 
-## 0.1.1 を試す
+## 0.1.2 を試す
 
-[GitHub Releases](https://github.com/VolcaneGD/volc-pixel-art/releases/tag/v0.1.1) のwheelと制作Skill・作例ZIPを同じフォルダーに用意し、ZIPを展開してください。展開先で `python -m pip install <wheelのパス>` を実行すると、`vpc studio examples/dew.pasc` で編集画面が開きます。Python 3.11以上が必要です。既存の同名コマンドとの衝突を避けるために専用環境を推奨します。
+[GitHub Releases](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.2) のwheelと制作Skill・作例ZIPを同じフォルダーに用意し、ZIPを展開してください。展開先で `python -m pip install <wheelのパス>` を実行すると、`vpc studio examples/dew.pasc` で編集画面が開きます。Python 3.11以上が必要です。既存の同名コマンドとの衝突を避けるために専用環境を推奨します。
 
 PowerShellでプロジェクト直下を開き、専用の仮想環境へインストールします。
 

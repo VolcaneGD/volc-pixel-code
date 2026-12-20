@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "volc-pixel-art"
+name = "volc-pixel-code"
 dynamic = ["version"]
 description = "VOLC Pixel Code (VPC) — Draw pixel-perfect artwork with code, palettes and a local editor"
 readme = "README.md"
@@ -16,8 +16,8 @@ license-files = ["LICENSE"]
 vpc = "vpc.cli:main"
 
 [project.urls]
-Repository = "https://github.com/VolcaneGD/volc-pixel-art"
-Homepage = "https://volcane.pages.dev/volc-pixel-art"
+Repository = "https://github.com/VolcaneGD/volc-pixel-code"
+Homepage = "https://volcane.pages.dev/volc-pixel-code"
 
 [tool.ruff]
 line-length = 100
