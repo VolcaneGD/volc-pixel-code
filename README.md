@@ -1,18 +1,43 @@
 # VOLC Pixel Code
 
-コードでピクセルパーフェクトなピクセルアートを描くツールです。Studioの炎も、[16×16の原画](examples/flame.pasc) に色と画素の配置を記述して描きました。
+![VOLC Pixel Code — 文字の並びから青と赤のスライムを描くイメージ](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/cover.png)
+
+**LLMがコードでピクセルパーフェクトなドット絵を描き、人がStudioで表情や配色を仕上げる**ためのフレームワークです。Codexなどに依頼すると、LLMが色と画素の配置を作品ファイル（PASC）に書き、VPCが指定した格子どおりに描画します。
+
+[Qiitaで制作手順を読む](https://qiita.com/volcane/items/63f17be93481a556c355) · [Zennで設計と画素比較を読む](https://zenn.dev/volcane/articles/52e5ab8a69902f)
+
+## Studioで試す
+
+[作例ZIP](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.2) を展開し、そのフォルダーで次を実行します。生成済みの作例はLLMやAPIキーなしで試せます。
 
 ```powershell
 python -m pip install volc-pixel-code==0.1.2
-vpc studio examples/flame.pasc
-vpc render examples/flame.pasc -o flame.png
+vpc studio examples/dew.pasc
 ```
 
-配布名は `volc-pixel-code` です。作例はリポジトリまたは下記のZIPに含まれます。
+### 1. LLMが作った初稿を開く
+
+「透明背景の16×16の青いスライム」という依頼から作った [dew.pasc](examples/dew.pasc) です。右上のプレビューで小さく表示したときの表情を確認できます。
+
+![Studioで開いた口のない青いスライムと16×16のグリッド](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-draft.png)
+
+### 2. 口元の4画素だけを直す
+
+目と同じ濃紺（ID 6）を選び、鉛筆で口を描きます。左上を (0, 0) として (6, 9)、(7, 10)、(8, 10)、(9, 9) をクリックすると笑顔になります。「別名保存」で青い笑顔を残しておきます。
+
+![濃紺の4画素で笑顔を描き足した青いスライム](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-smile.png)
+
+### 3. パレットを切り替える
+
+右側の「作品の配色」から [ember.pasp](examples/ember.pasp) を選びます。目や口の位置を保ったまま、輪郭からハイライトまで赤系の配色に切り替わります。
+
+![Studioでember.paspを選択し、同じ笑顔のまま赤くなったスライム](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-ember.png)
+
+冒頭は生成AIによる記事用イラストです。上の3枚はStudioの実画面です。Studioの炎のアイコンも、VPCで [16×16の原画](examples/flame.pasc) から描画しました。
 
 PASCで保存したピクセルアートを、Pythonの `vpc` コマンドで検証・編集・描画します。開発版はWindows 11 x64、Python 3.11以上を対象とします。
 
-## 0.1.2 を試す
+## 開発環境と制作Skillの準備
 
 [GitHub Releases](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.2) のwheelと制作Skill・作例ZIPを同じフォルダーに用意し、ZIPを展開してください。展開先で `python -m pip install <wheelのパス>` を実行すると、`vpc studio examples/dew.pasc` で編集画面が開きます。Python 3.11以上が必要です。既存の同名コマンドとの衝突を避けるために専用環境を推奨します。
 
@@ -27,7 +52,7 @@ python -m venv .venv
 
 Codexでこのフォルダーを開き、[pixel-art-code](.agents/skills/pixel-art-code/SKILL.md) を指定して「透明背景の16×16の青いスライムを作って」と依頼できます。作例の初稿が [dew.pasc](examples/dew.pasc) です。同じ版のSkillとCLIを使ってください。Skillの制作・評価にはホスト側の画像閲覧機能を使います。
 
-## 笑顔を描き、色違いを出力する
+## CLIで同じ笑顔と色違いを再現する
 
 次の例では左上を原点とし、口元の4画素だけを編集します。作業ディレクトリからの相対パスで指定します。再実行時は新しい出力先を選ぶか、上書きしたいコマンドにだけ `--force` を付けてください。
 
