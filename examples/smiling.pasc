@@ -1,0 +1,52 @@
+{
+  "format": "PASC",
+  "version": "1.0",
+  "name": "Smiling Dew",
+  "canvas": {
+    "width": 16,
+    "height": 16
+  },
+  "palette": {
+    "0": "#00000000",
+    "1": "#15265A",
+    "2": "#2852CE",
+    "3": "#338FFF",
+    "4": "#71DAFF",
+    "5": "#EDFFFF",
+    "6": "#101839"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "visible": true,
+      "encoding": "char-grid",
+      "symbols": {
+        ".": 0,
+        "o": 1,
+        "s": 2,
+        "b": 3,
+        "h": 4,
+        "w": 5,
+        "e": 6
+      },
+      "pixels": [
+        "................",
+        ".......oo.......",
+        "......ohho......",
+        ".....ohwwho.....",
+        "....ohwbbboo....",
+        "...ohwbbbbbbo...",
+        "..ohwbbbbbbbbo..",
+        "..ohbbbbbbbbbo..",
+        ".ohbbebbbbebbbo.",
+        ".obbbebbbbebbbo.",
+        ".obbbebbbebbbso.",
+        ".osbbbeeeebbsso.",
+        "..osssssssssso..",
+        "...oooooooooo...",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}

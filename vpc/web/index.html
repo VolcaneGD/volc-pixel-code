@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLC Pixel Art · Studio</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff8059" d="M4 24V14h4v4h4V9h4V3h4v7h4v6h4v10h-4v4H8v-6z"/><path fill="#ffe1a1" d="M12 30v-8h4v-5h4v5h3v8z"/></svg>VOLC <span>Pixel Art</span></div>
+  <div class="file"><strong id="file">Studio</strong><span id="state" role="status">読込中</span></div>
+  <div class="actions"><button id="saveAs">別名保存</button><button id="save" class="primary" disabled>保存</button></div>
+</header>
+<main>
+  <section class="workspace" aria-label="編集エリア">
+    <nav aria-label="編集ツール">
+      <button id="pen" aria-pressed="true" title="鉛筆 (B)"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg>鉛筆</button>
+      <button id="erase" aria-pressed="false" title="透明色を使用 (E)"><svg viewBox="0 0 24 24"><path d="M3 14 14 3l7 7-10 10H9zM7 10l7 7m-4 3h11"/></svg>消しゴム</button>
+      <button id="undo" title="元に戻す (Ctrl+Z)" aria-label="元に戻す" disabled><svg viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-3M4 10l6-6m-6 6 6 6"/></svg></button>
+      <button id="redo" title="やり直す (Ctrl+Y)" aria-label="やり直す" disabled><svg viewBox="0 0 24 24"><path d="M20 10H10a6 6 0 0 0 0 12h3m7-12-6-6m6 6-6 6"/></svg></button>
+      <button id="grid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg>グリッド</button>
+    </nav>
+    <div id="viewport"><div id="surface"><canvas id="art" aria-label="ピクセル編集キャンバス"></canvas></div></div>
+    <footer><span id="dimensions"></span><span id="coords"></span><div class="zoom"><button id="less" aria-label="縮小">−</button><button id="scale" title="画面に合わせる">自動</button><button id="more" aria-label="拡大">＋</button></div></footer>
+  </section>
+  <aside>
+    <section><h2>プレビュー</h2><div class="sample"><canvas id="mini"></canvas></div></section>
+    <section><h2><label for="palette">パレット</label><span id="count"></span></h2>
+      <select id="palette"></select><div id="colors"></div><div class="ink"><i id="chip"></i><code id="hex"></code><span id="inkId"></span></div>
+    </section>
+    <section><h2>レイヤー<span id="layerCount"></span></h2><div id="layers"></div></section>
+  </aside>
+</main>
+<div id="notice" role="alert" hidden></div>
+<dialog id="conflict"><h2>外部で変更されました</h2><p>再読込すると未保存の編集を破棄します。編集内容を残すには別名で保存してください。</p>
+<div class="actions"><button id="hold">保留</button><button id="reload">再読込</button><button class="primary" id="copy">別名保存</button></div></dialog>
+<dialog id="naming"><form id="form"><h2>別名保存</h2><label for="newName">同じフォルダーに保存するファイル名</label><input id="newName" required pattern=".+[.]pasc" autocomplete="off"><p id="nameError" role="alert"></p><div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary">保存する</button></div></form></dialog>
+</body></html>

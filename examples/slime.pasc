@@ -1,0 +1,40 @@
+{
+  "format": "PASC",
+  "version": "1.0",
+  "name": "slime",
+  "canvas": {
+    "width": 8,
+    "height": 8
+  },
+  "palette": {
+    "0": "#00000000",
+    "1": "#1E40AF",
+    "2": "#3B82F6",
+    "3": "#93C5FD",
+    "4": "#111827"
+  },
+  "layers": [
+    {
+      "name": "body",
+      "visible": true,
+      "encoding": "char-grid",
+      "symbols": {
+        ".": 0,
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4
+      },
+      "pixels": [
+        "...AA...",
+        "..ACBA..",
+        ".ACCBBA.",
+        "ACBBBBBA",
+        "ABDBBDBA",
+        "ABBBBBBA",
+        ".ABBBBA.",
+        "..AAAA.."
+      ]
+    }
+  ]
+}

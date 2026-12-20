@@ -1,0 +1,15 @@
+{
+  "operation": "point",
+  "layer": "body",
+  "region": [
+    3,
+    3,
+    2,
+    2
+  ],
+  "at": [
+    4,
+    4
+  ],
+  "fill": "C"
+}

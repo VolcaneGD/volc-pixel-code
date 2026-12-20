@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volc-pixel-art"
+dynamic = ["version"]
+description = "Deterministic pixel art editing, palette variants and PNG conversion"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["Pillow>=10", "jsonschema>=4.18"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.scripts]
+vpc = "vpc.cli:main"
+
+[project.urls]
+Repository = "https://github.com/VolcaneGD/volc-pixel-art"
+Homepage = "https://volcane.pages.dev/volc-pixel-art"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.setuptools]
+packages = ["vpc"]
+
+[tool.setuptools.dynamic]
+version = {attr = "vpc.__version__"}
+
+[tool.setuptools.package-data]
+vpc = ["schemas/*.json", "web/*.html", "web/*.css", "web/*.js"]
