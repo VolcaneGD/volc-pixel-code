@@ -19,7 +19,7 @@ from .storage import check_output, check_size, local, read_bytes, reference, sav
 
 
 def parser():
-    cli = argparse.ArgumentParser(prog="vpc", description="VOLC Pixel Art")
+    cli = argparse.ArgumentParser(prog="vpc", description="VOLC Pixel Code")
     cli.add_argument("--version", action="version", version=f"vpc {__version__}")
     cli.add_argument(
         "--root", type=Path, default=Path.cwd(), help="Project root (default: current directory)"

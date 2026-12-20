@@ -1,3 +1,3 @@
-"""VOLC Pixel Art — deterministic static pixel art tools."""
+"""VOLC Pixel Code — deterministic static pixel art tools."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

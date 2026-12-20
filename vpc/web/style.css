@@ -13,6 +13,7 @@ button[aria-pressed=true]{color:#ffac8a;border-color:#865644;background:#48332f}
 header,nav,footer,.brand,.file,.actions,.zoom,.ink,h2{display:flex;align-items:center;gap:10px}
 header{padding:14px 22px;background:#1e2026;border-bottom:1px solid var(--line);gap:28px}
 .brand{font-size:19px;font-weight:800;letter-spacing:.3px;gap:6px;white-space:nowrap}
+.brand img{image-rendering:pixelated;flex:none}
 .brand span{font-weight:400;color:#d4d7df}
 .file{min-width:0;border-left:1px solid #41434c;padding-left:25px}
 #file{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

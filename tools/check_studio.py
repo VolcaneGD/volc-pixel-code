@@ -1,11 +1,13 @@
 """Optional Windows acceptance suite. Requires Playwright and installed Edge."""
 
+import io
 import json
 import shutil
 import tempfile
 import threading
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 from vpc.cli import artwork_image, load_artwork
@@ -42,7 +44,21 @@ def check(page, root, source, url):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
+    icon = page.locator(".brand img")
+    expect(icon).to_have_css("image-rendering", "pixelated")
+    assert icon.evaluate("i => [i.naturalWidth,i.naturalHeight,i.width,i.height]") == [
+        16,
+        16,
+        32,
+        32,
+    ]
     expect(page.locator("#file")).to_have_text("dew.pasc")
+    assert "VOLC Pixel Code" in page.title()
+    with Image.open(ROOT / "vpc/web/flame.png") as art:
+        expected = Image.new("RGB", (16, 16), "#1e2026")
+        expected.paste(art, mask=art.getchannel("A"))
+        actual = Image.open(io.BytesIO(icon.screenshot())).convert("RGB")
+        assert actual.tobytes() == expected.resize((32, 32), Image.Resampling.NEAREST).tobytes()
     assert pixels() == cli(source)
     evidence = ROOT / "build"
     evidence.mkdir(exist_ok=True)

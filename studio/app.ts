@@ -65,7 +65,7 @@ function draw(data:Art){
     target.getContext("2d")!.putImageData(pixels,0,0);
   }
   el("file").textContent=doc.name;
-  document.title=doc.name+" · VOLC Pixel Art";
+  document.title=doc.name+" · VOLC Pixel Code";
   el("dimensions").textContent=doc.width+" × "+doc.height+" px";
   const ids=Object.keys(doc.colors);
   const transparent=ids.find(id=>doc.colors[id].length===9 && doc.colors[id].endsWith("00"));

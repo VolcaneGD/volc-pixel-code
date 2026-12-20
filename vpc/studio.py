@@ -231,6 +231,7 @@ def create_server(root: Path, source: Path, port=0):
                 "index.html": "index.html",
                 "app.js": "app.js",
                 "style.css": "style.css",
+                "flame.png": "flame.png",
             }
             name = self.path.removeprefix(prefix)
             if not self.trusted() or not self.path.startswith(prefix) or name not in files:

@@ -1,0 +1,48 @@
+{
+  "format": "PASC",
+  "version": "1.0",
+  "name": "VOLC · Flame",
+  "canvas": {
+    "width": 16,
+    "height": 16
+  },
+  "palette": {
+    "0": "#00000000",
+    "1": "#EA4935",
+    "2": "#FF7843",
+    "3": "#FFB94C",
+    "4": "#FFF1AC"
+  },
+  "layers": [
+    {
+      "name": "flame",
+      "visible": true,
+      "encoding": "char-grid",
+      "symbols": {
+        ".": 0,
+        "r": 1,
+        "o": 2,
+        "y": 3,
+        "w": 4
+      },
+      "pixels": [
+        "................",
+        "........oo......",
+        "........ooo.....",
+        ".......oooo.....",
+        "......ooyooo....",
+        "...o..ooyyoo....",
+        "...oooooyyooo...",
+        "..rooyoyyyyoo...",
+        "..rooyyyyyyyoo..",
+        ".rooyyywwyyyyo..",
+        ".rooyywwwyyyor..",
+        ".rooywwwwwyyor..",
+        "..rooywwwwyor...",
+        "...rooywwyor....",
+        "....rrooorr.....",
+        "................"
+      ]
+    }
+  ]
+}

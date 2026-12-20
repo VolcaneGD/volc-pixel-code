@@ -89,6 +89,7 @@ def check(wheels: Path, examples: Path):
         if not result["rgba8_roundtrip"] or wheel.name.split("-")[1] != result["version"]:
             raise RuntimeError("Unexpected installed version or PNG self-check result")
         cli("validate", "examples/dew.pasc")
+        cli("render", "examples/flame.pasc", "-o", "flame.png")
         edit = cli("edit", "examples/dew.pasc", "examples/smile.json", "-o", "smile.pasc")
         cli("render", "smile.pasc", "-o", "blue.png")
         cli("render", "smile.pasc", "--palette", "examples/ember.pasp", "-o", "red.png")
@@ -114,6 +115,9 @@ from PIL import Image
 from vpc.studio import WEB
 if not all((WEB / name).is_file() for name in ("index.html", "style.css", "app.js")):
     raise RuntimeError("Studio files missing")
+with Image.open("flame.png") as art, Image.open(WEB / "flame.png") as icon:
+    if art.size != (16,16) or icon.size != art.size or art.convert("RGBA").tobytes() != icon.convert("RGBA").tobytes():
+        raise RuntimeError("Packaged icon differs from PASC source")
 with Image.open('blue.png') as blue, Image.open('red.png') as red, Image.open('large.png') as large:
     if blue.size != (16,16) or red.size != blue.size or blue.tobytes() == red.tobytes():
         raise RuntimeError('Invalid variants')

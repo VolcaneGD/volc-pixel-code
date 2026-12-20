@@ -17,6 +17,7 @@ ASSETS = (
     ".agents/skills/pixel-art-code/SKILL.md",
     ".agents/skills/pixel-art-code/scripts/review.py",
     "examples/dew.pasc",
+    "examples/flame.pasc",
     "examples/dew.animation.json",
     "examples/smiling.pasc",
     "examples/ember.pasp",
@@ -78,7 +79,14 @@ def verify(wheel):
             raise ValueError("Invalid wheel metadata, license or CLI entry point")
         sources = {
             path.relative_to(ROOT).as_posix()
-            for pattern in ("*.py", "schemas/*.json", "web/*.html", "web/*.css", "web/*.js")
+            for pattern in (
+                "*.py",
+                "schemas/*.json",
+                "web/*.html",
+                "web/*.css",
+                "web/*.js",
+                "web/flame.png",
+            )
             for path in (ROOT / "vpc").glob(pattern)
         }
         expected = sources | {

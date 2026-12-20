@@ -1,6 +1,6 @@
 ---
 name: pixel-art-code
-description: Create, import, review and locally edit VOLC Pixel Art PASC sprites from natural language or reference images with the vpc CLI. Use for VPC sprite production, palette variants and pixel-level feedback.
+description: Create, import, review and locally edit VOLC Pixel Code PASC sprites from natural language or reference images with the vpc CLI. Use for VPC sprite production, palette variants and pixel-level feedback.
 ---
 
 # Pixel Code 制作手順
