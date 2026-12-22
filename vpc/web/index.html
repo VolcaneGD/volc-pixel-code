@@ -12,30 +12,34 @@
 <header>
   <div class="brand"><img src="flame.png" width="32" height="32" alt="">VOLC <span>Pixel Code</span></div>
   <div class="file"><strong id="file">Studio</strong><span id="state" role="status">読込中</span></div>
-  <div class="actions"><button id="saveAs">別名保存</button><button id="save" class="primary" disabled>保存</button></div>
+  <div id="language" role="group" aria-label="表示言語" data-label="Language">
+    <button id="ja" lang="ja" aria-pressed="true">日本語</button>
+    <button id="en" lang="en" aria-pressed="false">ENGLISH</button>
+  </div>
+  <div class="actions"><button id="saveAs" data-en="Save as">別名保存</button><button id="save" class="primary" disabled data-en="Save">保存</button></div>
 </header>
 <main>
-  <section class="workspace" aria-label="編集エリア">
-    <nav aria-label="編集ツール">
-      <button id="pen" aria-pressed="true" title="鉛筆 (B)"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg>鉛筆</button>
-      <button id="erase" aria-pressed="false" title="透明色を使用 (E)"><svg viewBox="0 0 24 24"><path d="M3 14 14 3l7 7-10 10H9zM7 10l7 7m-4 3h11"/></svg>消しゴム</button>
-      <button id="undo" title="元に戻す (Ctrl+Z)" aria-label="元に戻す" disabled><svg viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-3M4 10l6-6m-6 6 6 6"/></svg></button>
-      <button id="redo" title="やり直す (Ctrl+Y)" aria-label="やり直す" disabled><svg viewBox="0 0 24 24"><path d="M20 10H10a6 6 0 0 0 0 12h3m7-12-6-6m6 6-6 6"/></svg></button>
-      <button id="grid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg>グリッド</button>
+  <section class="workspace" aria-label="編集エリア" data-label="Workspace">
+    <nav aria-label="編集ツール" data-label="Drawing tools">
+      <button id="pen" aria-pressed="true" title="鉛筆 (B)" data-title="Pencil (B)"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></svg><span data-en="Pencil">鉛筆</span></button>
+      <button id="erase" aria-pressed="false" title="透明色を使用 (E)" data-title="Erase with transparency (E)"><svg viewBox="0 0 24 24"><path d="M3 14 14 3l7 7-10 10H9zM7 10l7 7m-4 3h11"/></svg><span data-en="Eraser">消しゴム</span></button>
+      <button id="undo" title="元に戻す (Ctrl+Z)" data-title="Undo (Ctrl+Z)" aria-label="元に戻す" data-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-3M4 10l6-6m-6 6 6 6"/></svg></button>
+      <button id="redo" title="やり直す (Ctrl+Y)" data-title="Redo (Ctrl+Y)" aria-label="やり直す" data-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M20 10H10a6 6 0 0 0 0 12h3m7-12-6-6m6 6-6 6"/></svg></button>
+      <button id="grid" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></svg><span data-en="Grid">グリッド</span></button>
     </nav>
-    <div id="viewport"><div id="surface"><canvas id="art" aria-label="ピクセル編集キャンバス"></canvas></div></div>
-    <footer><span id="dimensions"></span><span id="coords"></span><div class="zoom"><button id="less" aria-label="縮小">−</button><button id="scale" title="画面に合わせる">自動</button><button id="more" aria-label="拡大">＋</button></div></footer>
+    <div id="viewport"><div id="surface"><canvas id="art" aria-label="ピクセル編集キャンバス" data-label="Pixel canvas"></canvas></div></div>
+    <footer><span id="dimensions"></span><span id="coords"></span><div class="zoom"><button id="less" aria-label="縮小" data-label="Zoom out">−</button><button id="scale" title="画面に合わせる" data-title="Fit to view">自動</button><button id="more" aria-label="拡大" data-label="Zoom in">＋</button></div></footer>
   </section>
   <aside>
-    <section><h2>プレビュー</h2><div class="sample"><canvas id="mini"></canvas></div></section>
-    <section><h2><label for="palette">パレット</label><span id="count"></span></h2>
+    <section><h2 data-en="Preview">プレビュー</h2><div class="sample"><canvas id="mini"></canvas></div></section>
+    <section><h2><label for="palette" data-en="Palette">パレット</label><span id="count"></span></h2>
       <select id="palette"></select><div id="colors"></div><div class="ink"><i id="chip"></i><code id="hex"></code><span id="inkId"></span></div>
     </section>
-    <section><h2>レイヤー<span id="layerCount"></span></h2><div id="layers"></div></section>
+    <section><h2><span data-en="Layers">レイヤー</span><span id="layerCount"></span></h2><div id="layers"></div></section>
   </aside>
 </main>
 <div id="notice" role="alert" hidden></div>
-<dialog id="conflict"><h2>外部で変更されました</h2><p>再読込すると未保存の編集を破棄します。編集内容を残すには別名で保存してください。</p>
-<div class="actions"><button id="hold">保留</button><button id="reload">再読込</button><button class="primary" id="copy">別名保存</button></div></dialog>
-<dialog id="naming"><form id="form"><h2>別名保存</h2><label for="newName">同じフォルダーに保存するファイル名</label><input id="newName" required pattern=".+[.]pasc" autocomplete="off"><p id="nameError" role="alert"></p><div class="actions"><button type="button" id="cancel">キャンセル</button><button class="primary">保存する</button></div></form></dialog>
+<dialog id="conflict"><h2 data-en="File changed externally">外部で変更されました</h2><p data-en="Reloading discards your unsaved edits. Save a copy to keep them.">再読込すると未保存の編集を破棄します。編集内容を残すには別名で保存してください。</p>
+<div class="actions"><button id="hold" data-en="Keep editing">保留</button><button id="reload" data-en="Reload">再読込</button><button class="primary" id="copy" data-en="Save a copy">別名保存</button></div></dialog>
+<dialog id="naming"><form id="form" novalidate><h2 data-en="Save as">別名保存</h2><label for="newName" data-en="New file name in this folder (.pasc)">同じフォルダーに保存するファイル名</label><input id="newName" required pattern=".+[.]pasc" autocomplete="off"><p id="nameError" role="alert"></p><div class="actions"><button type="button" id="cancel" data-en="Cancel">キャンセル</button><button class="primary" data-en="Save">保存する</button></div></form></dialog>
 </body></html>

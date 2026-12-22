@@ -14,17 +14,76 @@ let doc:Art, ink="", layer=0, zoom=0, scale=1, grid=true, erase=false;
 let strokes:Point[][]=[], future:Point[][]=[], stroke:Point[]=[];
 let busy=false, held=false, polling=false, previewId=0;
 const dirty=()=>!!(strokes.length || stroke.length || palette.value);
-function notice(message=""){
+type Language = "ja" | "en";
+let language:Language = navigator.language.toLowerCase().startsWith("ja") ? "ja" : "en";
+try {
+  const saved=sessionStorage.getItem("vpc.language");
+  if(saved==="ja" || saved==="en")language=saved;
+} catch { /* Storage may be unavailable in private browsing. */ }
+const tr=(ja:string,en:string)=>language==="ja"?ja:en;
+const labels=Array.from(document.querySelectorAll<HTMLElement>("[data-en],[data-title],[data-label]"),node=>({
+  node,text:node.textContent,title:node.title,label:node.getAttribute("aria-label")
+}));
+const paletteLabel=()=>tr("作品の配色","Original palette");
+const colorCount=(n:number)=>tr(n+" 色",n+(n===1?" color":" colors"));
+const layerName=(item:Art["layers"][number])=>item.name+(item.visible?"":tr("（非表示）"," (hidden)"));
+function translate(){
+  document.documentElement.lang=language;
+  for(const {node,text,title,label} of labels){
+    if(node.dataset.en)node.textContent=tr(text??"",node.dataset.en);
+    if(node.dataset.title)node.title=tr(title,node.dataset.title);
+    if(node.dataset.label)node.setAttribute("aria-label",tr(label??"",node.dataset.label));
+  }
+  for(const id of ["ja","en"])btn(id).setAttribute("aria-pressed",String(id===language));
+  if(doc){
+    palette.options[0].text=paletteLabel();
+    el("count").textContent=colorCount(Object.keys(doc.colors).length);
+    el("layers").querySelectorAll("button").forEach((b,i)=>b.textContent=layerName(doc.layers[doc.layers.length-1-i]));
+  }else el("scale").textContent=tr("自動","Auto");
+  status();
+  notice(lastError);
+}
+function selectLanguage(value:Language){
+  language=value;
+  try {sessionStorage.setItem("vpc.language",language)} catch { /* Keep the in-memory choice. */ }
+  translate();
+}
+btn("ja").onclick=()=>selectLanguage("ja");
+btn("en").onclick=()=>selectLanguage("en");
+
+const filenameError=()=>tr("ファイル名を入力し、末尾に .pasc を付けてください。","Enter a file name ending in .pasc.");
+function errorMessage(error:unknown){
+  const message=error instanceof Error?error.message:String(error);
+  switch(message){
+    case "Expected a new sibling .pasc filename":return filenameError();
+    case "Destination already exists or is outside the folder":
+      return tr("同じフォルダー内で、既存のファイルと異なる名前を指定してください。","Choose an unused file name in the same folder.");
+    case "Unknown or incompatible palette":return tr("このパレットは使用できません。","This palette is unavailable or incompatible.");
+    case "Invalid pixel coordinate or color":return tr("画素の座標または色が無効です。",message);
+    case "Failed to fetch":return tr("Studioに接続できません。起動中か確認してください。","Cannot reach Studio. Check that it is running.");
+    case "Request too large":return tr("編集データが大きすぎます。","The edit is too large.");
+    case "Session changed. Reload or save a copy.":
+    case "Source or palette changed. Reload or save a copy.":
+    case "The source path changed.":
+    case "File changed during load. Please reload.":
+      return tr("作品またはパレットが変更されました。再読込するか、別名で保存してください。",message);
+    default:return tr("処理できませんでした。詳細: ","Operation failed: ")+message;
+  }
+}
+let lastError:unknown;
+function notice(error?:unknown){
+  lastError=error;
+  const message=error?errorMessage(error):"";
   el("notice").textContent=message;
   el("notice").hidden=!message;
 }
 function status(){
-  el("state").textContent=held?"外部変更あり":dirty()?"未保存":"保存済み";
+  el("state").textContent=!doc?tr("読込中","Loading"):held?tr("外部変更あり","Changed externally"):dirty()?tr("未保存","Unsaved"):tr("保存済み","Saved");
   el("state").classList.toggle("dirty",held||dirty());
   btn("undo").disabled=!strokes.length || busy;
   btn("redo").disabled=!future.length || busy;
   btn("save").disabled=(!dirty() && !held)||busy;
-  btn("saveAs").disabled=palette.disabled=busy;
+  btn("saveAs").disabled=palette.disabled=busy||!doc;
 }
 async function request(action:string, name?:string){
   const payload = {action, revision:doc?.revision, name, palette:palette.value,
@@ -71,7 +130,7 @@ function draw(data:Art){
   const transparent=ids.find(id=>doc.colors[id].length===9 && doc.colors[id].endsWith("00"));
   btn("erase").disabled=transparent===undefined;
   if(!doc.colors[ink])ink=ids.find(id=>id!==transparent)??ids[0];
-  el("count").textContent=ids.length+" 色";
+  el("count").textContent=colorCount(ids.length);
   el("colors").replaceChildren(...ids.map(id=>{
     const b=document.createElement("button");
     b.dataset.id=id;b.title="ID "+id+" · "+doc.colors[id];b.setAttribute("aria-label",b.title);
@@ -83,7 +142,7 @@ function draw(data:Art){
   el("layerCount").textContent=String(doc.layers.length);
   el("layers").replaceChildren(...doc.layers.map((item,index)=>{
     const b=document.createElement("button");
-    b.textContent=item.name+(item.visible?"":"（非表示）");
+    b.textContent=layerName(item);
     b.disabled=!item.visible;b.setAttribute("aria-pressed",String(layer===index));
     b.onclick=()=>{layer=index;draw(doc)};
     return b;
@@ -96,11 +155,11 @@ async function commit(action:string,name?:string){
   try{
     const data:Art=await request(action,name);
     held=false;strokes=[];future=[];stroke=[];erase=false;
-    palette.replaceChildren(new Option("作品の配色",""),...data.palettes.map(p=>new Option(p,p)));
+    palette.replaceChildren(new Option(paletteLabel(),""),...data.palettes.map(p=>new Option(p,p)));
     naming.close();conflict.close();notice();draw(data);
   }catch(e){
-    if(naming.open)el("nameError").textContent=String(e);
-    else notice(String(e));
+    if(naming.open)el("nameError").textContent=errorMessage(e);
+    else notice(e);
   }finally{busy=false;status()}
 }
 async function preview(){
@@ -110,7 +169,7 @@ async function preview(){
     const data=await request("preview");
     if(id===previewId){notice();draw(data)}
   }catch(e){
-    if(id===previewId){palette.value=doc.palette;notice(String(e));draw(doc)}
+    if(id===previewId){palette.value=doc.palette;notice(e);draw(doc)}
   }
 }
 function showConflict(){
@@ -168,7 +227,15 @@ btn("reload").onclick=()=>{conflict.close();void commit("load")};
 btn("hold").onclick=()=>{held=true;conflict.close();status()};
 conflict.oncancel=()=>{held=true;status()};
 btn("cancel").onclick=()=>{naming.close();status()};
-el("form").onsubmit=e=>{e.preventDefault();void commit("saveAs",newName.value)};
+el("form").onsubmit=e=>{
+  e.preventDefault();
+  if(!newName.validity.valid){
+    el("nameError").textContent=filenameError();
+    newName.focus();
+    return;
+  }
+  void commit("saveAs",newName.value);
+};
 palette.onchange=()=>void preview();
 new ResizeObserver(layout).observe(viewport);
 window.onbeforeunload=e=>{if(dirty())e.preventDefault()};
@@ -186,7 +253,8 @@ setInterval(async()=>{
     const {changed}=await request("poll");
     if(!changed||busy||revision!==doc.revision||naming.open||stroke.length)return;
     if(dirty())showConflict();else await commit("load");
-  }catch(e){notice(String(e))}
+  }catch(e){notice(e)}
   finally{polling=false}
 },900);
+translate();
 void commit("load");

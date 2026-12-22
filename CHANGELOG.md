@@ -1,5 +1,11 @@
 # 変更履歴
 
+## 0.1.3
+
+- Studioのヘッダーに「日本語 / ENGLISH」を追加。ブラウザーの優先言語が日本語なら日本語、それ以外なら英語で起動します。同じタブで再読み込みしても選択を保持します。
+- READMEの最初のデモの直前に、作例ZIPの展開場所と実行手順を日英で記載しました。
+- Studio now supports Japanese and English. Switch languages without losing edits, the selected palette, or undo history. The quick start includes a direct download for the examples.
+
 ## 0.1.2
 
 - GitHub、PyPI、公式ページの識別子を volc-pixel-code で統一。

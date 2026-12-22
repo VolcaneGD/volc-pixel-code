@@ -6,16 +6,33 @@
 
 [Qiitaで制作手順を読む](https://qiita.com/volcane/items/63f17be93481a556c355) · [Zennで設計と画素比較を読む](https://zenn.dev/volcane/articles/52e5ab8a69902f)
 
-## Studioで試す
+## Studioで試す / Quick start
 
-[作例ZIP](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.2) を展開し、そのフォルダーで次を実行します。生成済みの作例はLLMやAPIキーなしで試せます。
+Windows 11 x64・Python 3.11以上。生成済みの作例はLLMやAPIキーなしで試せます。
+
+Windows 11 x64 and Python 3.11 or later. The included examples work without an LLM or API key.
 
 ```powershell
-python -m pip install volc-pixel-code==0.1.2
-vpc studio examples/dew.pasc
+python -m pip install --upgrade volc-pixel-code==0.1.3
 ```
 
+**作例ZIPを展開し、そのフォルダーで実行してください。** `pip install` だけでは作例は入りません。[作例ZIPをダウンロード](https://github.com/VolcaneGD/volc-pixel-code/releases/download/v0.1.3/volc-pixel-code-0.1.3-skill-examples.zip) し、展開先の `examples` フォルダーが見える場所でPowerShellを開きます。
+
+**Download and extract the [examples ZIP](https://github.com/VolcaneGD/volc-pixel-code/releases/download/v0.1.3/volc-pixel-code-0.1.3-skill-examples.zip).** The examples are not installed by pip. Run this command from the extracted folder containing `examples`:
+
+```powershell
+vpc studio examples/flame.pasc
+```
+
+Studioのヘッダーで **日本語 / ENGLISH** を切り替えられます。作業を保存し、PowerShellで Ctrl+C を押して終了します。
+
+Use **日本語 / ENGLISH** in the Studio header to switch languages without losing your edits. Save your work, then press Ctrl+C in PowerShell to stop Studio.
+
 ### 1. LLMが作った初稿を開く
+
+```powershell
+vpc studio examples/dew.pasc
+```
 
 「透明背景の16×16の青いスライム」という依頼から作った [dew.pasc](examples/dew.pasc) です。右上のプレビューで小さく表示したときの表情を確認できます。
 
@@ -39,7 +56,7 @@ PASCで保存したピクセルアートを、Pythonの `vpc` コマンドで検
 
 ## 開発環境と制作Skillの準備
 
-[GitHub Releases](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.2) のwheelと制作Skill・作例ZIPを同じフォルダーに用意し、ZIPを展開してください。展開先で `python -m pip install <wheelのパス>` を実行すると、`vpc studio examples/dew.pasc` で編集画面が開きます。Python 3.11以上が必要です。既存の同名コマンドとの衝突を避けるために専用環境を推奨します。
+[GitHub Releases](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.3) のwheelと制作Skill・作例ZIPを同じフォルダーに用意し、ZIPを展開してください。展開先で `python -m pip install <wheelのパス>` を実行すると、`vpc studio examples/dew.pasc` で編集画面が開きます。Python 3.11以上が必要です。既存の同名コマンドとの衝突を避けるために専用環境を推奨します。
 
 PowerShellでプロジェクト直下を開き、専用の仮想環境へインストールします。
 
