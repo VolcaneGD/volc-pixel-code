@@ -1,14 +1,14 @@
 # VOLC Pixel Code
 
-![VOLC Pixel Code — 文字の並びから青と赤のスライムを描くイメージ](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/cover.png)
+**English** · [日本語](https://github.com/VolcaneGD/volc-pixel-code/blob/main/README.ja.md)
 
-**LLMがコードでピクセルパーフェクトなドット絵を描き、人がStudioで表情や配色を仕上げる**ためのフレームワークです。Codexなどに依頼すると、LLMが色と画素の配置を作品ファイル（PASC）に書き、VPCが指定した格子どおりに描画します。
+![VOLC Pixel Code: a grid of characters becomes blue and red slimes](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/cover.png)
 
-[Qiitaで制作手順を読む](https://qiita.com/volcane/items/63f17be93481a556c355) · [Zennで設計と画素比較を読む](https://zenn.dev/volcane/articles/52e5ab8a69902f)
+**Let an LLM draw pixel-perfect sprites in code, then fine-tune the expression and colors in Studio.** Ask a coding assistant such as Codex for a sprite. It writes the palette and pixel positions to a PASC file. VOLC Pixel Code (VPC) renders that file on an exact pixel grid.
 
-## Studioで試す / Quick start
+[Studio walkthrough on Qiita](https://qiita.com/volcane/items/63f17be93481a556c355) · [Design and pixel comparisons on Zenn](https://zenn.dev/volcane/articles/52e5ab8a69902f) (both in Japanese)
 
-Windows 11 x64・Python 3.11以上。生成済みの作例はLLMやAPIキーなしで試せます。
+## Quick start
 
 Windows 11 x64 and Python 3.11 or later. The included examples work without an LLM or API key.
 
@@ -16,49 +16,45 @@ Windows 11 x64 and Python 3.11 or later. The included examples work without an L
 python -m pip install --upgrade volc-pixel-code==0.1.3
 ```
 
-**作例ZIPを展開し、そのフォルダーで実行してください。** `pip install` だけでは作例は入りません。[作例ZIPをダウンロード](https://github.com/VolcaneGD/volc-pixel-code/releases/download/v0.1.3/volc-pixel-code-0.1.3-skill-examples.zip) し、展開先の `examples` フォルダーが見える場所でPowerShellを開きます。
-
-**Download and extract the [examples ZIP](https://github.com/VolcaneGD/volc-pixel-code/releases/download/v0.1.3/volc-pixel-code-0.1.3-skill-examples.zip).** The examples are not installed by pip. Run this command from the extracted folder containing `examples`:
+**Download and extract the [examples ZIP](https://github.com/VolcaneGD/volc-pixel-code/releases/download/v0.1.3/volc-pixel-code-0.1.3-skill-examples.zip).** `pip install` installs the tools only. Open PowerShell in the extracted folder that contains the `examples` directory and run the following command.
 
 ```powershell
 vpc studio examples/flame.pasc
 ```
 
-Studioのヘッダーで **日本語 / ENGLISH** を切り替えられます。作業を保存し、PowerShellで Ctrl+C を押して終了します。
-
 Use **日本語 / ENGLISH** in the Studio header to switch languages without losing your edits. Save your work, then press Ctrl+C in PowerShell to stop Studio.
 
-### 1. LLMが作った初稿を開く
+### 1. Open the first draft
 
 ```powershell
 vpc studio examples/dew.pasc
 ```
 
-「透明背景の16×16の青いスライム」という依頼から作った [dew.pasc](examples/dew.pasc) です。右上のプレビューで小さく表示したときの表情を確認できます。
+The prompt was “Create a 16×16 blue slime on a transparent background.” Open the resulting [dew.pasc](examples/dew.pasc) and check the small preview in the upper right. Can you still make out the eyes?
 
-![Studioで開いた口のない青いスライムと16×16のグリッド](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-draft.png)
+![The blue slime on a 16×16 grid in Studio before adding a mouth](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-draft-en.png)
 
-### 2. 口元の4画素だけを直す
+### 2. Turn four pixels into a smile
 
-目と同じ濃紺（ID 6）を選び、鉛筆で口を描きます。左上を (0, 0) として (6, 9)、(7, 10)、(8, 10)、(9, 9) をクリックすると笑顔になります。「別名保存」で青い笑顔を残しておきます。
+Select the same dark blue as the eyes (ID 6). With **Pencil**, click (6, 9), (7, 10), (8, 10), and (9, 9). The top-left pixel is (0, 0). Choose **Save as** and enter `grin.pasc` to keep both the original and the smiling blue sprite.
 
-![濃紺の4画素で笑顔を描き足した青いスライム](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-smile.png)
+![Four dark blue pixels form a smile between the eyes](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-smile-en.png)
 
-### 3. パレットを切り替える
+### 3. Switch palettes
 
-右側の「作品の配色」から [ember.pasp](examples/ember.pasp) を選びます。目や口の位置を保ったまま、輪郭からハイライトまで赤系の配色に切り替わります。
+In the **Palette** panel on the right, open **Original palette** and select [ember.pasp](examples/ember.pasp). The outline, body, and highlights turn red while the eyes and smile stay in place.
 
-![Studioでember.paspを選択し、同じ笑顔のまま赤くなったスライム](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-ember.png)
+![Studio with the Ember palette selected and the same smiling slime in red](https://raw.githubusercontent.com/VolcaneGD/volc-pixel-code/main/assets/articles/studio-ember-en.png)
 
-冒頭は生成AIによる記事用イラストです。上の3枚はStudioの実画面です。Studioの炎のアイコンも、VPCで [16×16の原画](examples/flame.pasc) から描画しました。
+The cover is an AI-generated illustration. The three screenshots show Studio in use. VPC also renders the Studio flame icon from its [16×16 source file](examples/flame.pasc).
 
-PASCで保存したピクセルアートを、Pythonの `vpc` コマンドで検証・編集・描画します。開発版はWindows 11 x64、Python 3.11以上を対象とします。
+The `vpc` Python command validates, edits, and renders PASC artwork. This early release targets Windows 11 x64 with Python 3.11 or later.
 
-## 開発環境と制作Skillの準備
+## Set up the CLI and the Codex skill
 
-[GitHub Releases](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.3) のwheelと制作Skill・作例ZIPを同じフォルダーに用意し、ZIPを展開してください。展開先で `python -m pip install <wheelのパス>` を実行すると、`vpc studio examples/dew.pasc` で編集画面が開きます。Python 3.11以上が必要です。既存の同名コマンドとの衝突を避けるために専用環境を推奨します。
+**From a release.** Download the wheel and the matching skill and examples ZIP from [GitHub Releases](https://github.com/VolcaneGD/volc-pixel-code/releases/tag/v0.1.3) into the same folder. Extract the ZIP. From the extracted folder, run `python -m pip install <path-to-wheel>` with the actual path to the wheel. Then run `vpc studio examples/dew.pasc`. We recommend a virtual environment to avoid conflicts with other commands named `vpc`.
 
-PowerShellでプロジェクト直下を開き、専用の仮想環境へインストールします。
+**From source.** Open PowerShell at the root of the cloned repository and install VPC in a virtual environment.
 
 ```powershell
 python -m venv .venv
@@ -67,11 +63,11 @@ python -m venv .venv
 .\.venv\Scripts\vpc.exe doctor --json
 ```
 
-Codexでこのフォルダーを開き、[pixel-art-code](.agents/skills/pixel-art-code/SKILL.md) を指定して「透明背景の16×16の青いスライムを作って」と依頼できます。作例の初稿が [dew.pasc](examples/dew.pasc) です。同じ版のSkillとCLIを使ってください。Skillの制作・評価にはホスト側の画像閲覧機能を使います。
+Open the project folder in Codex, select the [pixel-art-code skill](.agents/skills/pixel-art-code/SKILL.md), and ask it to “Create a 16×16 blue slime on a transparent background.” The sample [dew.pasc](examples/dew.pasc) is the first draft. Use matching versions of the skill and CLI. Your AI assistant needs an image viewer to inspect and review the sprites.
 
-## CLIで同じ笑顔と色違いを再現する
+## Reproduce the smile and color variant with the CLI
 
-次の例では左上を原点とし、口元の4画素だけを編集します。作業ディレクトリからの相対パスで指定します。再実行時は新しい出力先を選ぶか、上書きしたいコマンドにだけ `--force` を付けてください。
+These commands edit only the four pixels of the mouth, with coordinates measured from the top left. Paths are relative to your working directory. When repeating a command, choose a new output path or add `--force` only to the command whose output you intend to overwrite.
 
 ```powershell
 .\.venv\Scripts\vpc.exe validate examples/dew.pasc --json
@@ -83,30 +79,30 @@ Codexでこのフォルダーを開き、[pixel-art-code](.agents/skills/pixel-a
 .\.venv\Scripts\vpc.exe preview out/smile.pasc --scale 16 -o out/preview.png
 ```
 
-青と赤は各16×16、プレビューは256×256です。赤は描画時にパレットだけを差し替えます。差分画像では変更点が赤くなります。
+Both sprites are 16×16 pixels. The preview is 256×256. The red sprite uses a different palette at render time. The difference mask marks edited pixels in red.
 
-既存PNGの画素を保持したいときは `vpc import` を使います。対応形式は静止RGBA8 PNGです。参考画像の特徴から別サイズに描き直す手順は制作Skillにあります。
+To preserve every pixel of a static RGBA8 PNG, use `vpc import`. To redraw a reference at a different resolution, follow the skill’s instructions for working from a reference image.
 
-## Studioで編集する
+## Edit in Studio
 
 ```powershell
 .\.venv\Scripts\vpc.exe studio examples/dew.pasc
 ```
 
-ローカルのブラウザーで開きます。右側でレイヤーと色を選び、鉛筆（B）でドラッグして描きます。透明色があれば消しゴム（E）を使えます。Ctrl+Z／Ctrl+Yで描線を戻す・やり直す、倍率ボタンで全体表示、Ctrl+Sで保存します。原本を残すには「別名保存」を選びます。パレットは同じフォルダーの互換PASPから切り替え、保存すると選択色を作品に埋め込みます。
+Studio opens in your browser and runs locally. Select a layer and a color on the right. Drag with **Pencil** (`B`) to draw. **Eraser** (`E`) is available when the palette includes a transparent color. Use `Ctrl+Z` and `Ctrl+Y` to undo and redo strokes. Click the zoom multiplier to fit the canvas. Press `Ctrl+S` to save, or choose **Save as** to preserve the original. Studio lists compatible PASP palettes in the same folder. Saving embeds the selected colors in the artwork.
 
-外部変更は未編集なら自動で反映します。編集中は再読込で変更を破棄、別名保存でコピー、保留で編集を続けられます。1つの起動につき1つのタブを使い、接続URLを共有しないでください。終了時は保存後に端末でCtrl+Cを押します。
+Studio automatically reloads external changes when you have no pending edits. If you have unsaved edits, choose **Reload** to discard them, **Save a copy** to keep both versions, or **Keep editing** to defer the decision. Use one tab per Studio session and keep its local URL private. Save your work and press `Ctrl+C` in the terminal to stop Studio.
 
-## 正規化とレイヤー分解
+## Normalize an image and separate layers
 
 ```powershell
 .\.venv\Scripts\vpc.exe normalize out/preview.png --size 16 16 --colors 8 -o out/normalized.pasc --json
 .\.venv\Scripts\vpc.exe decompose out/normalized.pasc -o out/layers.pasc --json
 ```
 
-正規化は静止RGBA8 PNGを対象とする非可逆操作です。最大256色。推定信頼度が0.75未満なら警告し、元画素を直接サンプリングします。手動で元画像の1マスの幅を指定するには `--grid 16` のように指定します。分解は合成画像から背景・輪郭・内部を推定します。元の部位や重なって隠れた画素の復元は保証しません。
+Normalization is a lossy operation for static RGBA8 PNGs. It supports up to 256 colors. If grid detection confidence is below 0.75, VPC warns you and samples the source pixels directly. Use `--grid 16` to specify a source cell width of 16 pixels. Layer separation estimates the background, outline, and interior from the flattened image. It cannot reliably recover the original parts or hidden pixels.
 
-## ゲーム用の画像を出力する
+## Export game assets
 
 ```powershell
 .\.venv\Scripts\vpc.exe animate examples/dew.animation.json --format sheet -o out/sheet.png --json
@@ -116,27 +112,29 @@ Codexでこのフォルダーを開き、[pixel-art-code](.agents/skills/pixel-a
 .\.venv\Scripts\vpc.exe tile examples/dew.pasc --repeat 3 -o out/tile.png --json
 ```
 
-[作例](examples/dew.animation.json)では同じ寸法のPASCをJSONからの相対パスで参照します。配列順、1〜256フレーム、各1〜65535ミリ秒。アンカーは左上を原点にしたセル内の基準点で、出力座標と共にJSONレポートに記録します。指定列数で左から右へ詰め、空きは透明です。loopがtrueなら無限再生します。GIFは10ミリ秒単位、最大255色と透明色で、アルファ128未満を透明にします。同一の連続フレームはエンコーダーで統合されることがあります。タイルのレポートは対辺の画素差を数えます。
+The [animation example](examples/dew.animation.json) references equally sized PASC frames using paths relative to the JSON file. The array defines playback order. An animation can contain 1–256 frames, each lasting 1–65,535 ms. Each anchor is a point within a cell, measured from its top-left corner. The JSON report records anchors and output coordinates. Sprite sheets fill rows from left to right using the specified column count. Empty cells are transparent. Set `loop` to `true` for continuous playback.
 
-入力はプロジェクト内のファイルのみ、1件64 MiB、一辺4096画素、全層合計1600万セルまで。配布物に外部依存のwheelは含めません。[依存と作例の出典](THIRD_PARTY.md)も参照してください。
+GIF uses 10 ms time steps and up to 255 colors plus transparency. Pixels with alpha below 128 become transparent. Encoders may merge consecutive identical frames. The tile report counts mismatched pixels along opposite edges.
 
-## Windowsで配布物を検証する
+Input files must be inside the project. Limits are 64 MiB per file, 4,096 pixels per side, and 16 million cells across all layers. Release downloads exclude third-party wheels. See [dependencies and sample credits](THIRD_PARTY.md).
 
-ソースからビルドする場合は、接続可能なWindows 11 x64でPython 3.11 x64を使い、空の保存先に依存パッケージを集めます。StudioのJavaScriptは同梱済みです。変更時はTypeScript 6で `tsc -p studio` を実行します。
+## Verify a release on Windows
+
+To build from source, use Python 3.11 x64 on a Windows 11 x64 machine with internet access. Collect the dependencies in an empty directory. Studio ships with compiled JavaScript. After editing the TypeScript source, run `tsc -p studio` with TypeScript 6.
 
 ```powershell
 python -m pip wheel --only-binary :all: --wheel-dir build/offline-cp311 .
 python tools/build_release.py build/offline-cp311
 ```
 
-`dist` にCLIのwheelと、同じ版の制作Skill・作例ZIPができます。ZIPを展開し、`manifest.json` のwheel名とSHA-256を `Get-FileHash` で照合してください。導入後は `vpc --version` と記載の版が一致し、`vpc doctor --json` が `status: ok` と `rgba8_roundtrip: true` を返すことを確認します。
+The `dist` directory contains the CLI wheel and a matching ZIP with the skill and examples. Extract the ZIP and compare the wheel name and the SHA-256 hash from `Get-FileHash` with `manifest.json`. After installation, check that `vpc --version` matches the release and that `vpc doctor --json` reports `status: ok` and `rgba8_roundtrip: true`.
 
-オフライン検証では、同じPythonを用意した検証機にZIPの展開内容と `build/offline-cp311` を同じ相対配置でコピーします。ネットワークを切断し、展開先で次を実行します。
+For an offline test, prepare a second machine with the same Python version. Copy the extracted ZIP contents and the `build/offline-cp311` directory, preserving their relative paths. Disconnect the network and run this command from the extracted folder.
 
 ```powershell
 python -X utf8 tools/check_offline.py build/offline-cp311
 ```
 
-一時環境にローカルのwheelだけを導入し、診断、編集、色違い描画、PNG往復、拡大表示を確認します。成功時は `changed` が4、`roundtrip_diff` が0です。Pythonの通信監視はOSのネットワーク切断を補うものです。依存wheelは検証用で、公開用ZIPには含めません。
+The check installs only local wheels in a temporary environment. It tests diagnostics, editing, palette variants, a PNG round trip, and preview scaling. Expect `changed` to be 4 and `roundtrip_diff` to be 0. The Python network guard supplements the operating system’s network isolation. Dependency wheels are for testing only and are excluded from the public ZIP.
 
-[PASCスキーマ](vpc/schemas/pasc.schema.json) · [PASPスキーマ](vpc/schemas/pasp.schema.json) · [変更履歴](CHANGELOG.md) · [Apache License 2.0](LICENSE)
+[PASC schema](vpc/schemas/pasc.schema.json) · [PASP schema](vpc/schemas/pasp.schema.json) · [Changelog](CHANGELOG.md) · [Apache License 2.0](LICENSE)

@@ -1,10 +1,40 @@
-# 変更履歴
+# Changelog
+
+**English** · [日本語](#変更履歴)
 
 ## 0.1.3
 
-- Studioのヘッダーに「日本語 / ENGLISH」を追加。ブラウザーの優先言語が日本語なら日本語、それ以外なら英語で起動します。同じタブで再読み込みしても選択を保持します。
+- Switch between **日本語 / ENGLISH** in the Studio header without losing edits, the selected palette, or undo history. Studio starts in Japanese if the browser prefers Japanese and in English otherwise. Reloading the same tab preserves your choice.
+- The README explains where to extract the examples ZIP and run the first demo in both languages, with a direct download link.
+
+## 0.1.2
+
+- Unified the project identifier across GitHub, PyPI, and the official website as `volc-pixel-code`.
+
+## 0.1.1
+
+- Studio and its browser tab use a flame icon rendered by VPC. Edit the source in `examples/flame.pasc`.
+
+## 0.1.0
+
+- Added Studio for Windows with zoom, pixel editing, palette switching, Save as, and protection against conflicting external changes.
+- Added automatic and manual grid selection, color reduction, and estimated separation of backgrounds, outlines, and interiors.
+- Added VPC-Animation 1.0 export to frame sequences, sprite sheets, GIF, and APNG, along with tile repeat checks.
+- Added PASC and PASP 1.0 validation, still image rendering, basic layer compositing, and palette replacement.
+- Added pixel-preserving conversion of static RGBA8 PNGs, nearest-neighbor scaling, local edits, image analysis, and visual diffs.
+- Included the sprite creation skill and examples, CLI version reporting, local diagnostics, and offline verification instructions.
+- Released the project's own code and bundled skill under the Apache License 2.0.
+
+This initial release targets Windows 11 x64. We verified installation and still image rendering without network access or an API key on Windows 11 Enterprise Evaluation (build 26300, Python 3.11.9).
+
+# 変更履歴
+
+[English](#changelog) · **日本語**
+
+## 0.1.3
+
+- Studioのヘッダーに「日本語 / ENGLISH」を追加。ブラウザーの優先言語が日本語なら日本語、それ以外なら英語で起動します。同じタブで再読み込みしても選択を保持します。切替時も編集内容、パレット、取り消し履歴は維持されます。
 - READMEの最初のデモの直前に、作例ZIPの展開場所と実行手順を日英で記載しました。
-- Studio now supports Japanese and English. Switch languages without losing edits, the selected palette, or undo history. The quick start includes a direct download for the examples.
 
 ## 0.1.2
 
